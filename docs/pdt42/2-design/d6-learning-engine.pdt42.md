@@ -311,7 +311,7 @@ kind: other
 
 ### A temporary app made to measure
 
-Turns the content a creator's assistant wrote for an acute occasion into an app the learners open at once, and tells the assistant what to correct.
+Turns the content a creator's assistant wrote for an acute occasion into an app the learners open at once in the browser — saved locally or exported as a single offline HTML file, or optionally published as a temporary preview — and tells the assistant what to correct.
 
 ```pdt42
 :::service

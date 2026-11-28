@@ -554,7 +554,7 @@ improvement: A creator without technical knowledge builds an app without install
 
 ### A temporary app made to measure
 
-The creator's assistant writes content of its own for an acute occasion, and the platform turns it into an app the learners open at once.
+The creator's assistant writes content of its own for an acute occasion, and the platform turns it into an app the learners open at once — locally in the browser without an account, or optionally as a public preview for two weeks.
 
 ```pdt42
 :::channel
@@ -563,9 +563,9 @@ title: A temporary app made to measure
 medium: digital
 components:
   - Content the assistant wrote, checked automatically, with plain answers it can act on
-  - An app built from it, which the learners open at once, without installation or sign-up
+  - An app built from it directly in the browser, saved locally on the device or exported as a single offline HTML file, without installation or sign-up
   - Nothing about the learners leaves the browser: the platform keeps nothing, and whatever their browser keeps stays there
-  - Gone after two weeks, or at once when the creator ends it; a solution that proved itself can be kept and checked for the catalog
-improvement: A solution for an acute occasion exists in minutes, without a repository, hosting, a listing or an account
+  - Optionally submitted as a public two-week preview; a solution that proved itself can be kept and checked for the catalog
+improvement: A solution for an acute occasion exists in minutes, without a development environment, repository, hosting, a listing or an account
 :::
 ```

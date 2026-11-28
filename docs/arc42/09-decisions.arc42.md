@@ -366,3 +366,22 @@ addresses: con-creator-stays-author
 x-source: lernapps/.github#19; pdt42 KD-21; owner decision 2026-10-23, 2026-11-12
 :::
 ```
+
+## Practice runs locally in the browser and exports a single HTML file
+
+**Context.** Casual users (parents, teachers, students) face a high barrier when practising for an occasion requires a development environment (`npx`, Node, a Codespace) and a GitHub account to submit a ZIP. Yet an explainer's content is plain YAML and SVG/image data whose parser, schema validator, page checker and renderer can run entirely in the browser.
+
+**Decision.** `@lernapps/app-templates` provides a browser runtime (`if-explainer-browser`) that validates explainer content from an in-memory file map using the same rules as the build and renders it into one self-contained HTML document. `lernapps/practice` publishes both a static no-`npx` agent bundle (guide, schema, references and downloadable starter kit) and a static local player (`if-practice-player`). The player unpacks a content ZIP in the browser, saves the original ZIP locally in IndexedDB, runs the rendered single-HTML document inside a sandboxed iframe (`sandbox="allow-scripts allow-forms"`, opaque origin, CSP `connect-src 'none'`), and offers one-click download of that same single HTML file for offline or tablet use. Public submission via GitHub (`if-practice-form`, `if-practice-previews`) stays available as an optional path for sharing or proposing an app for the catalog.
+
+**Consequences.** Creators can build and use a schema-compatible explainer from any AI chat without installing tools or opening a GitHub account, and private school-material derivations stay on their own device. Running foreign content in an opaque sandbox iframe protects `concept-one-origin` and `risk-shared-origin`. Because local use does not automatically open a GitHub issue, the player links optionally to the submission path so proven apps can still enter the catalog. Browser storage eviction (for example Safari after seven days of inactivity) is mitigated by keeping the original ZIP and offering the single-HTML download.
+
+```arc42
+:::decision
+id: dec-local-practice-player
+title: Practice runs locally in the browser and exports a single HTML file
+status: accepted
+date: 2026-11-28
+addresses: qg-learnable-for-creators, qg-nothing-collected, qg-understandable, con-apps-browser-only, con-platform-static-for-now, risk-shared-origin, risk-workplace-sign-in
+x-source: owner decision 2026-11-28
+:::
+```

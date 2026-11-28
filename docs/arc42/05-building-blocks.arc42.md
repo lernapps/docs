@@ -35,6 +35,7 @@ flowchart TB
     bb-practice -->|"if-site-actions"| bb-tooling
     bb-practice -->|"if-catalog-pages"| bb-catalog
     bb-practice -->|"if-archetypes"| bb-app-templates
+    bb-practice -->|"if-explainer-browser"| bb-app-templates
     bb-website -->|"if-site-actions"| bb-tooling
     bb-catalog -->|"if-site-actions"| bb-tooling
     bb-docs -->|"if-site-actions"| bb-tooling
@@ -379,9 +380,23 @@ x-missing-ch-content-notes: Only the explainer has the feedback mode; the quiz a
 :::
 ```
 
+### Explainer browser runtime
+
+Validates explainer content from an in-memory file map using the same schema and content checks as the build, and bundles it into one self-contained HTML document that runs in the browser (`dec-local-practice-player`).
+
+```arc42
+:::ignore H014 implemented in another repository, lernapps/app-templates: https://github.com/lernapps/app-templates :::
+:::interface
+id: if-explainer-browser
+title: Explainer browser runtime
+provider: bb-app-templates
+protocol: TypeScript/ESM module @lernapps/app-templates/explainer/browser (loadAndCheck, bundleSingleHtml)
+:::
+```
+
 ## Practice
 
-Turns content that a creator's assistant wrote for an acute occasion into a temporary app for a child or a class, and guides that assistant. Its own architecture refines this block: [practice, chapter 5](https://github.com/lernapps/practice/blob/main/docs/arc42/05-building-blocks.arc42.md).
+Turns content that a creator's assistant wrote for an acute occasion into a ready-to-use app for a child or a class — locally in the browser without a development environment or GitHub account, or optionally as a two-week public preview — and guides that assistant (`dec-local-practice-player`). Its own architecture refines this block: [practice, chapter 5](https://github.com/lernapps/practice/blob/main/docs/arc42/05-building-blocks.arc42.md).
 
 ```arc42
 :::ignore H014 implemented in another repository, lernapps/practice: https://github.com/lernapps/practice :::
@@ -390,14 +405,14 @@ id: bb-practice
 implements: concept-one-origin, concept-privacy-by-construction, concept-checked-not-declared, concept-assistants-as-readers, concept-plain-language, concept-pinned-and-pulled
 title: Practice
 technology: TypeScript, Node.js, GitHub Actions, GitHub Pages
-requires: if-site-frame, if-site-actions, if-tooling-cli, if-archetypes, if-catalog-pages
+requires: if-site-frame, if-site-actions, if-tooling-cli, if-archetypes, if-explainer-browser, if-catalog-pages
 x-repo: lernapps/practice
 :::
 ```
 
 ### Practice guidance
 
-The guidance that leads a creator's AI assistant to such an app, with an `llms.txt`.
+The guidance that leads a creator's AI assistant to such an app, with an `llms.txt` that routes both shell assistants (`npx`) and chat assistants without `npx` (static agent bundle with schema, references and downloadable starter kit).
 
 ```arc42
 :::ignore H014 implemented in another repository, lernapps/practice: https://github.com/lernapps/practice :::
@@ -405,14 +420,29 @@ The guidance that leads a creator's AI assistant to such an app, with an `llms.t
 id: if-practice-guidance
 title: Practice guidance
 provider: bb-practice
-protocol: Markdown pages and llms.txt under lernapps.net/practice/
+protocol: Markdown pages, llms.txt and static agent bundle under lernapps.net/practice/
 x-realises: ch-guidance
+:::
+```
+
+### Local player and single-HTML export
+
+Unpacks an explainer content ZIP in the browser, validates it with `if-explainer-browser`, stores the ZIP locally in IndexedDB, runs the rendered app in a sandboxed iframe (opaque origin, `connect-src 'none'`), and exports it as a single offline HTML file.
+
+```arc42
+:::ignore H014 implemented in another repository, lernapps/practice: https://github.com/lernapps/practice :::
+:::interface
+id: if-practice-player
+title: Local player and single-HTML export
+provider: bb-practice
+protocol: Static page under lernapps.net/practice/open/ (ZIP import, IndexedDB library, sandboxed iframe, single-HTML download)
+x-realises: ch-temporary-preview
 :::
 ```
 
 ### Submission form
 
-The form through which a creator submits the content.
+The optional form through which a creator submits content for a two-week public preview or catalog review.
 
 ```arc42
 :::ignore H014 implemented in another repository, lernapps/practice: https://github.com/lernapps/practice :::
@@ -427,7 +457,7 @@ x-realises: ch-temporary-preview
 
 ### Preview pages
 
-The temporary app of each submission.
+The optional temporary public app of each submission.
 
 ```arc42
 :::ignore H014 implemented in another repository, lernapps/practice: https://github.com/lernapps/practice :::
