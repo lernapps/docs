@@ -38,7 +38,7 @@ The platform is built from one building block per repository of the organisation
 - **[Tooling](architecture/#05-building-blocks.arc42.md:el-bb-tooling):** Gives a creator's AI assistant everything it needs to build an app that meets the platform's rules: the guidance by phase and the skills, the CLI that creates an app and checks it, and the workflows an app's repository runs. Address: [lernapps.net/tooling](https://lernapps.net/tooling/) · Repository: [lernapps/tooling](https://github.com/lernapps/tooling)
 - **[Start](architecture/#05-building-blocks.arc42.md:el-bb-start):** The starting point: a template repository with a container file, a first AGENTS.md that asks what the creator wants, and a README in plain language that links the guides with pictures, /build/codespaces/ and /practice/codespaces/. No page of its own; it lives in its repository. · Repository: [lernapps/start](https://github.com/lernapps/start)
 - **[App templates](architecture/#05-building-blocks.arc42.md:el-bb-app-templates):** Provides the three kinds of app, quiz, explainer and interactive app, as templates and runtimes that already keep the platform's rules. No page of its own; it lives in its repository. · Repository: [lernapps/app-templates](https://github.com/lernapps/app-templates)
-- **[Practice](architecture/#05-building-blocks.arc42.md:el-bb-practice):** Turns content that a creator's assistant wrote for an acute occasion into a ready-to-use app for a child or a class — locally in the browser without a development environment or GitHub account, or optionally as a two-week public preview — and guides that assistant. Address: [lernapps.net/practice](https://lernapps.net/practice/) · Repository: [lernapps/practice](https://github.com/lernapps/practice)
+- **[Practice](architecture/#05-building-blocks.arc42.md:el-bb-practice):** Turns content that a creator's assistant wrote for an acute occasion into a ready-to-use app for a child or a class — locally in the browser without local tooling or an account, or optionally as a two-week public preview — and guides that assistant. Address: [lernapps.net/practice](https://lernapps.net/practice/) · Repository: [lernapps/practice](https://github.com/lernapps/practice)
 - **[Docs](architecture/#05-building-blocks.arc42.md:el-bb-docs):** Holds the models of the platform: why it exists, who carries it and how the system is built. Address: [lernapps.net/docs](https://lernapps.net/docs/) · Repository: [lernapps/docs](https://github.com/lernapps/docs)
 - **[Organisation](architecture/#05-building-blocks.arc42.md:el-bb-org):** Holds the rules and decisions that every repository of the platform follows: the profile, the governance, the templates for issues and pull requests, and the decision issues. No page of its own; it lives in its repository. · Repository: [lernapps/.github](https://github.com/lernapps/.github)
 
@@ -216,7 +216,7 @@ Mainly for app creators; also involves AI assistants, adopting adults, students.
 1. Hand over a made-to-measure app
    - **A temporary app made to measure**
      - For app creators: Turns the content a creator's assistant wrote for an acute occasion into an app the learners open at once in the browser — saved locally or exported as a single offline HTML file, or optionally published as a temporary preview — and tells the assistant what to correct.
-     - Delivered by: Submission form (Practice), Local player and single-HTML export (Practice).
+     - Delivered by: Submission form (Practice), Local player and offline export (Practice).
      - ┆ Not yet: Preview pages (Practice): How a kept solution becomes an entry of the catalog, with its metadata, is not defined.
 1. As in the journey “Understand a topic at one's own pace”: Learn with an app.
 
@@ -230,20 +230,20 @@ Mainly for app creators; also involves AI assistants, adopting adults, students.
 *Build an app with an AI assistant*
 
 1. Creator → Creator's AI assistant: make an app for this occasion, from this material
-1. Creator's AI assistant → Practice: give me the guidance and schema
-1. Practice ⇢ Creator's AI assistant: the guidance (with or without npx)
-1. Creator's AI assistant → Creator's AI assistant: review the material and prepare the content ZIP
+1. Creator's AI assistant → Practice: give me the guidance
+1. Practice ⇢ Creator's AI assistant: the guidance
+1. Creator's AI assistant → Creator's AI assistant: review the material and prepare the content
 1. Creator's AI assistant → Creator: agree the scope with me
 1. Creator ⇢ Creator's AI assistant: the agreed scope
-1. Creator's AI assistant ⇢ Creator: the content ZIP (src/)
+1. Creator's AI assistant ⇢ Creator: the content of the app
 
 *Hand over a made-to-measure app*
 
-1. Creator → Practice: open the ZIP locally (or optionally submit it)
-1. Practice → App templates: validate files and bundle single HTML
-1. App templates ⇢ Practice: single-HTML app or error list
-1. Practice ⇢ Creator: ready app in sandbox, saved locally, single-HTML export, or what to correct
-1. Creator → Student: open on this device, send single HTML, or share preview address
+1. Creator → Practice: open the content locally (or optionally submit it)
+1. Practice → App templates: validate and render the app
+1. App templates ⇢ Practice: ready app or what to correct
+1. Practice ⇢ Creator: isolated app, local copy and offline export, or what to correct
+1. Creator → Student: open on this device, pass offline copy, or share preview address
 
 *Learn with an app*
 
@@ -279,7 +279,7 @@ The creator's journey shows that creators build with an AI assistant of their ow
 
 ### [Practice](architecture/#05-building-blocks.arc42.md:el-bb-practice) ([lernapps.net/practice](https://lernapps.net/practice/))
 
-- **Practice guidance:** The guidance that leads a creator's AI assistant to such an app, with an llms.txt that routes both shell assistants (npx) and chat assistants without npx (static agent bundle with schema, references and downloadable starter kit). Used by: Creator's AI assistant.
+- **Practice guidance:** The guidance that leads a creator's AI assistant to such an app, whether the assistant has a local shell or only a chat window. Used by: Creator's AI assistant.
 
 ### [Organisation](architecture/#05-building-blocks.arc42.md:el-bb-org)
 
@@ -411,7 +411,7 @@ Each part with the interfaces it offers, the services they serve and the parts t
   - Serves: Guidance for building apps
   - Used by: Tooling, Practice
   - Works with, outside the system: Renovate
-- **Explainer browser runtime:** Validates explainer content from an in-memory file map using the same schema and content checks as the build, and bundles it into one self-contained HTML document that runs in the browser.
+- **Explainer browser runtime:** Validates explainer content and renders a self-contained browser app under the same rules as the build.
   - Used by: Practice
 - **Feedback mode of the explainer:** In an explainer, teachers and parents suggest what to improve and hand their suggestions to the creator as an issue in the app's repository. The app sends nothing (dec-explainer-feedback-issue in app-templates).
   - ┆ Not yet: Only the explainer has the feedback mode; the quiz and the interactive app do not.
@@ -420,10 +420,10 @@ Each part with the interfaces it offers, the services they serve and the parts t
 
 - **Submission form:** The optional form through which a creator submits content for a two-week public preview or catalog review.
   - Serves: A temporary app made to measure
-- **Practice guidance:** The guidance that leads a creator's AI assistant to such an app, with an llms.txt that routes both shell assistants (npx) and chat assistants without npx (static agent bundle with schema, references and downloadable starter kit).
+- **Practice guidance:** The guidance that leads a creator's AI assistant to such an app, whether the assistant has a local shell or only a chat window.
   - Serves: Guidance for building apps
   - Works with, outside the system: Creator's AI assistant
-- **Local player and single-HTML export:** Unpacks an explainer content ZIP in the browser, validates it with if-explainer-browser, stores the ZIP locally in IndexedDB, runs the rendered app in a sandboxed iframe (opaque origin, connect-src 'none'), and exports it as a single offline HTML file.
+- **Local player and offline export:** Checks submitted content directly in the browser, runs the app isolated on the user's device, keeps it locally for return visits, and exports it as a single offline file.
   - Serves: A temporary app made to measure
 - **Preview pages:** The optional temporary public app of each submission.
   - Serves: A temporary app made to measure

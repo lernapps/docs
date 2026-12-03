@@ -1,13 +1,13 @@
 {
   "version": 1,
   "base": {
-    "label": "56c3fe8bc51a4f2455993c467a71a37ee617829e",
-    "commit": "56c3fe8bc51a4f2455993c467a71a37ee617829e"
+    "label": "fc7317644af518ed8952712a1d46ab314e33fd97",
+    "commit": "fc7317644af518ed8952712a1d46ab314e33fd97"
   },
   "head": {
-    "label": "c08b1a1552e15e645c1a4a9e5f26b2c3d4efcb13"
+    "label": "7b429c0752df553499c00d442f2dcb66933cf89b"
   },
-  "acceptanceBase": "56c3fe8bc51a4f2455993c467a71a37ee617829e",
+  "acceptanceBase": "fc7317644af518ed8952712a1d46ab314e33fd97",
   "untracked": [],
   "accepted": false,
   "hasBlockingFindings": true,
@@ -220,7 +220,7 @@
           {
             "name": "protocol",
             "before": "Markdown pages and llms.txt under lernapps.net/practice/",
-            "after": "Markdown pages, llms.txt and static agent bundle under lernapps.net/practice/"
+            "after": "Static guidance pages and starter bundle under lernapps.net/practice/"
           }
         ],
         "proseChanged": true,
@@ -257,7 +257,7 @@
           "headingPath": [
             "Building Blocks",
             "Practice",
-            "Local player and single-HTML export"
+            "Local player and offline export"
           ],
           "occurrence": 1
         }
@@ -368,7 +368,7 @@
           "file": "docs/arc42/09-decisions.arc42.md",
           "headingPath": [
             "Architecture Decisions",
-            "Practice runs locally in the browser and exports a single HTML file"
+            "Practice runs locally in the browser and exports an offline app"
           ],
           "occurrence": 1
         }
@@ -406,7 +406,7 @@
           {
             "name": "source",
             "before": "sequenceDiagram\n    participant creator as Creator\n    participant assistant as AI assistant\n    participant catalog as Catalog\n    participant practice as Practice\n    participant student as Student\n    Note over creator,catalog: Find an app for a topic and grade\n    creator->>catalog: find me an app for this occasion\n    catalog-->>creator: no fitting app\n    Note over creator,practice: Build an app with an AI assistant\n    creator->>assistant: make an app for this occasion, from this material\n    assistant->>practice: give me the guidance\n    practice-->>assistant: the guidance\n    assistant->>assistant: review the material and prepare the content\n    assistant->>creator: agree the scope with me\n    creator-->>assistant: the agreed scope\n    assistant-->>creator: the content of the app\n    Note over creator,practice: Hand over a made-to-measure app\n    creator->>practice: submit the content\n    practice-->>creator: the address of the app, or what to correct\n    creator->>student: open this address\n    Note over student,practice: Learn with an app\n    student->>practice: serve me the app\n    practice-->>student: the app, no sign-up, no installation",
-            "after": "sequenceDiagram\n    participant creator as Creator\n    participant assistant as AI assistant\n    participant catalog as Catalog\n    participant practice as Practice\n    participant templates as App templates\n    participant student as Student\n    Note over creator,catalog: Find an app for a topic and grade\n    creator->>catalog: find me an app for this occasion\n    catalog-->>creator: no fitting app\n    Note over creator,practice: Build an app with an AI assistant\n    creator->>assistant: make an app for this occasion, from this material\n    assistant->>practice: give me the guidance and schema\n    practice-->>assistant: the guidance (with or without npx)\n    assistant->>assistant: review the material and prepare the content ZIP\n    assistant->>creator: agree the scope with me\n    creator-->>assistant: the agreed scope\n    assistant-->>creator: the content ZIP (src/)\n    Note over creator,templates: Hand over a made-to-measure app\n    creator->>practice: open the ZIP locally (or optionally submit it)\n    practice->>templates: validate files and bundle single HTML\n    templates-->>practice: single-HTML app or error list\n    practice-->>creator: ready app in sandbox, saved locally, single-HTML export, or what to correct\n    creator->>student: open on this device, send single HTML, or share preview address\n    Note over student,practice: Learn with an app\n    student->>practice: open the app\n    practice-->>student: the app, no sign-up, no installation"
+            "after": "sequenceDiagram\n    participant creator as Creator\n    participant assistant as AI assistant\n    participant catalog as Catalog\n    participant practice as Practice\n    participant templates as App templates\n    participant student as Student\n    Note over creator,catalog: Find an app for a topic and grade\n    creator->>catalog: find me an app for this occasion\n    catalog-->>creator: no fitting app\n    Note over creator,practice: Build an app with an AI assistant\n    creator->>assistant: make an app for this occasion, from this material\n    assistant->>practice: give me the guidance\n    practice-->>assistant: the guidance\n    assistant->>assistant: review the material and prepare the content\n    assistant->>creator: agree the scope with me\n    creator-->>assistant: the agreed scope\n    assistant-->>creator: the content of the app\n    Note over creator,templates: Hand over a made-to-measure app\n    creator->>practice: open the content locally (or optionally submit it)\n    practice->>templates: validate and render the app\n    templates-->>practice: ready app or what to correct\n    practice-->>creator: isolated app, local copy and offline export, or what to correct\n    creator->>student: open on this device, pass offline copy, or share preview address\n    Note over student,practice: Learn with an app\n    student->>practice: open the app\n    practice-->>student: the app, no sign-up, no installation"
           }
         ],
         "base": {
