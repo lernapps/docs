@@ -212,7 +212,7 @@ sequenceDiagram
 
 ## Practise a given scope, made to measure
 
-[An occasion sets exactly what a creator's learners have to practise, and no app covers it](https://lernapps.net/docs/platform-design/#2-design/d7-experiences.pdt42.md:el-x-tailor-made-app). When the catalog has none, their assistant builds schema-compatible explainer content with them (with or without a development environment), and the creator opens the ZIP directly in Practice's browser player — saved locally on the device or exported as a single offline HTML file, or optionally submitted as a two-week public preview.
+[An occasion sets exactly what a creator's learners have to practise, and no app covers it](https://lernapps.net/docs/platform-design/#2-design/d7-experiences.pdt42.md:el-x-tailor-made-app). When the catalog has none, their assistant builds the content with them, and the creator opens it directly in Practice's browser player — kept locally on the device or exported for offline use — or optionally submits it for a temporary public preview.
 
 ```arc42
 :::runtime-scenario
@@ -246,18 +246,18 @@ sequenceDiagram
     catalog-->>creator: no fitting app
     Note over creator,practice: Build an app with an AI assistant
     creator->>assistant: make an app for this occasion, from this material
-    assistant->>practice: give me the guidance and schema
-    practice-->>assistant: the guidance (with or without npx)
-    assistant->>assistant: review the material and prepare the content ZIP
+    assistant->>practice: give me the guidance
+    practice-->>assistant: the guidance
+    assistant->>assistant: review the material and prepare the content
     assistant->>creator: agree the scope with me
     creator-->>assistant: the agreed scope
-    assistant-->>creator: the content ZIP (src/)
+    assistant-->>creator: the content of the app
     Note over creator,templates: Hand over a made-to-measure app
-    creator->>practice: open the ZIP locally (or optionally submit it)
-    practice->>templates: validate files and bundle single HTML
-    templates-->>practice: single-HTML app or error list
-    practice-->>creator: ready app in sandbox, saved locally, single-HTML export, or what to correct
-    creator->>student: open on this device, send single HTML, or share preview address
+    creator->>practice: open the content locally (or optionally submit it)
+    practice->>templates: validate and render the app
+    templates-->>practice: ready app or what to correct
+    practice-->>creator: isolated app, local copy and offline export, or what to correct
+    creator->>student: open on this device, pass offline copy, or share preview address
     Note over student,practice: Learn with an app
     student->>practice: open the app
     practice-->>student: the app, no sign-up, no installation

@@ -382,7 +382,7 @@ x-missing-ch-content-notes: Only the explainer has the feedback mode; the quiz a
 
 ### Explainer browser runtime
 
-Validates explainer content from an in-memory file map using the same schema and content checks as the build, and bundles it into one self-contained HTML document that runs in the browser (`dec-local-practice-player`).
+Validates explainer content and renders a self-contained browser app under the same rules as the build (`dec-local-practice-player`).
 
 ```arc42
 :::ignore H014 implemented in another repository, lernapps/app-templates: https://github.com/lernapps/app-templates :::
@@ -390,13 +390,13 @@ Validates explainer content from an in-memory file map using the same schema and
 id: if-explainer-browser
 title: Explainer browser runtime
 provider: bb-app-templates
-protocol: TypeScript/ESM module @lernapps/app-templates/explainer/browser (loadAndCheck, bundleSingleHtml)
+protocol: Browser runtime module of @lernapps/app-templates
 :::
 ```
 
 ## Practice
 
-Turns content that a creator's assistant wrote for an acute occasion into a ready-to-use app for a child or a class — locally in the browser without a development environment or GitHub account, or optionally as a two-week public preview — and guides that assistant (`dec-local-practice-player`). Its own architecture refines this block: [practice, chapter 5](https://github.com/lernapps/practice/blob/main/docs/arc42/05-building-blocks.arc42.md).
+Turns content that a creator's assistant wrote for an acute occasion into a ready-to-use app for a child or a class — locally in the browser without local tooling or an account, or optionally as a two-week public preview — and guides that assistant (`dec-local-practice-player`). Its own architecture refines this block: [practice, chapter 5](https://github.com/lernapps/practice/blob/main/docs/arc42/05-building-blocks.arc42.md).
 
 ```arc42
 :::ignore H014 implemented in another repository, lernapps/practice: https://github.com/lernapps/practice :::
@@ -412,7 +412,7 @@ x-repo: lernapps/practice
 
 ### Practice guidance
 
-The guidance that leads a creator's AI assistant to such an app, with an `llms.txt` that routes both shell assistants (`npx`) and chat assistants without `npx` (static agent bundle with schema, references and downloadable starter kit).
+The guidance that leads a creator's AI assistant to such an app, whether the assistant has a local shell or only a chat window.
 
 ```arc42
 :::ignore H014 implemented in another repository, lernapps/practice: https://github.com/lernapps/practice :::
@@ -420,22 +420,22 @@ The guidance that leads a creator's AI assistant to such an app, with an `llms.t
 id: if-practice-guidance
 title: Practice guidance
 provider: bb-practice
-protocol: Markdown pages, llms.txt and static agent bundle under lernapps.net/practice/
+protocol: Static guidance pages and starter bundle under lernapps.net/practice/
 x-realises: ch-guidance
 :::
 ```
 
-### Local player and single-HTML export
+### Local player and offline export
 
-Unpacks an explainer content ZIP in the browser, validates it with `if-explainer-browser`, stores the ZIP locally in IndexedDB, runs the rendered app in a sandboxed iframe (opaque origin, `connect-src 'none'`), and exports it as a single offline HTML file.
+Checks submitted content directly in the browser, runs the app isolated on the user's device, keeps it locally for return visits, and exports it as a single offline file.
 
 ```arc42
 :::ignore H014 implemented in another repository, lernapps/practice: https://github.com/lernapps/practice :::
 :::interface
 id: if-practice-player
-title: Local player and single-HTML export
+title: Local player and offline export
 provider: bb-practice
-protocol: Static page under lernapps.net/practice/open/ (ZIP import, IndexedDB library, sandboxed iframe, single-HTML download)
+protocol: Static page under lernapps.net/practice/open/
 x-realises: ch-temporary-preview
 :::
 ```
