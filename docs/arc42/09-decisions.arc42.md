@@ -366,3 +366,22 @@ addresses: con-creator-stays-author
 x-source: lernapps/.github#19; pdt42 KD-21; owner decision 2026-10-23, 2026-11-12
 :::
 ```
+
+## Practice runs locally in the browser and exports an offline app
+
+**Context.** Casual users (parents, teachers, students) face a high barrier when practising for an occasion requires a local development environment and a GitHub account.
+
+**Decision.** App templates provide a browser runtime (`if-explainer-browser`) that applies the same validation and rendering rules as the build. Practice publishes chat-ready guidance without local tooling alongside a local player (`if-practice-player`) that checks content in the browser, runs it isolated from the platform origin without network access, keeps opened apps locally on the device, and offers a self-contained offline export. Public submission via GitHub (`if-practice-form`, `if-practice-previews`) stays available as an optional path for sharing or proposing an app for the catalog.
+
+**Consequences.** Creators can build and use a schema-compatible explainer from any AI chat without installing tools or opening an account, and private school-material derivations stay on their own device. Isolating untrusted content preserves `concept-one-origin` and `risk-shared-origin`. Because local use opens no public submission, the player links optionally to the submission path so proven apps can still enter the catalog. Browser eviction of local site data is mitigated by offline export.
+
+```arc42
+:::decision
+id: dec-local-practice-player
+title: Practice runs locally in the browser and exports an offline app
+status: accepted
+date: 2026-11-28
+addresses: qg-learnable-for-creators, qg-nothing-collected, qg-understandable, con-apps-browser-only, con-platform-static-for-now, risk-shared-origin, risk-workplace-sign-in
+x-source: owner decision 2026-11-28
+:::
+```

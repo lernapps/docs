@@ -76,7 +76,7 @@ id: actor-student
 title: Student
 type: person
 description: Learners (pdt42 e-students) who use an app and may say thanks
-requires: if-served-apps, if-thanks, if-catalog-pages, if-practice-previews
+requires: if-served-apps, if-thanks, if-catalog-pages, if-practice-previews, if-practice-player
 :::
 ```
 
@@ -91,7 +91,7 @@ id: actor-creator
 title: Creator
 type: person
 description: App creators (pdt42 e-creators); they build and list through their AI assistant
-requires: if-home-pages, if-catalog-pages, if-practice-form, if-start-template
+requires: if-home-pages, if-catalog-pages, if-practice-form, if-practice-player, if-start-template
 :::
 ```
 
