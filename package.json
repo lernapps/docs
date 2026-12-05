@@ -12,7 +12,7 @@
     "@doctc/arc42": "0.38.0",
     "@lernapps/site": "github:lernapps/lernapps.github.io#6bd70d086f1e346b5b86470cf11fd0f896ef336a",
     "@pdt42/cli": "0.6.2",
-    "marked": "18.3.0",
+    "marked": "18.4.0",
     "yaml": "2.9.1"
   },
   "license": "CC-BY-SA-4.0"
