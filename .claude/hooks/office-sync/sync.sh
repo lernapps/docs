@@ -11,6 +11,8 @@ sid="$(printf '%s' "$input" | jq -r '.session_id // empty')"
 export OFFICE_WEB_TENANT="${OFFICE_WEB_TENANT:-lernapps}"
 # The repository of the session, for the source line of the imported session.
 export OFFICE_SYNC_REPO="${OFFICE_SYNC_REPO:-$(basename "${CLAUDE_PROJECT_DIR:-$PWD}")}"
+# The setup of the environment puts office-web into the bin directory of the user.
+PATH="$HOME/.local/bin:$PATH"
 command -v office-web >/dev/null || exit 0
 log="${TMPDIR:-/tmp}/coding-sessions.log"
 state="${TMPDIR:-/tmp}/coding-sessions-${sid}.name"
