@@ -10,7 +10,7 @@
   "devDependencies": {
     "@biz42/cli": "0.11.2",
     "@doctc/arc42": "0.38.0",
-    "@lernapps/site": "github:lernapps/lernapps.github.io#c3eb3a3bd2d659eb1240d662d7b31c6fad7a701f",
+    "@lernapps/site": "github:lernapps/lernapps.github.io#d077187a28fa9ca62d50b36cd6b696751b8044b0",
     "@pdt42/cli": "0.6.2",
     "marked": "18.4.0",
     "yaml": "2.9.1"
