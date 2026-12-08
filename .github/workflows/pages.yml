@@ -23,16 +23,16 @@ concurrency:
 
 jobs:
   changes:
-    uses: lernapps/tooling/.github/workflows/changes.yml@541296791b70a88eaff63ee9c783e221edf6c114 # main
+    uses: lernapps/tooling/.github/workflows/changes.yml@c549d2bf6bcd089288cdaaa854d84b6ebfe1ff6a # main
     with:
-      tooling-ref: 541296791b70a88eaff63ee9c783e221edf6c114 # the classifier of the same commit
+      tooling-ref: c549d2bf6bcd089288cdaaa854d84b6ebfe1ff6a # the classifier of the same commit
 
   build: # builds and checks the site
     needs: changes
     if: needs.changes.outputs.site == 'true'
     runs-on: ubuntu-latest
     steps:
-      - uses: lernapps/tooling/actions/site-check@541296791b70a88eaff63ee9c783e221edf6c114 # main
+      - uses: lernapps/tooling/actions/site-check@c549d2bf6bcd089288cdaaa854d84b6ebfe1ff6a # main
 
   deploy:
     if: github.ref == 'refs/heads/main' && needs.changes.outputs.site == 'true'
@@ -41,7 +41,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: lernapps/tooling/actions/site-deploy@541296791b70a88eaff63ee9c783e221edf6c114 # main
+      - uses: lernapps/tooling/actions/site-deploy@c549d2bf6bcd089288cdaaa854d84b6ebfe1ff6a # main
 
   site: # required status check: always runs, fails when a job above failed or was cancelled
     needs: [changes, build, deploy]
