@@ -22,9 +22,9 @@ concurrency:
 
 jobs:
   changes:
-    uses: lernapps/tooling/.github/workflows/changes.yml@5b0dbbd5b6fcee1a33b37cd9f12e13855f9507ec # main
+    uses: lernapps/tooling/.github/workflows/changes.yml@9b8af2e3addf0885fdb33e2112d9b0aedb2c38aa # main
     with:
-      tooling-ref: 5b0dbbd5b6fcee1a33b37cd9f12e13855f9507ec # the classifier of the same commit
+      tooling-ref: 9b8af2e3addf0885fdb33e2112d9b0aedb2c38aa # the classifier of the same commit
     permissions:
       contents: read
 
@@ -39,7 +39,7 @@ jobs:
       PDT42_DIFF_BASE: origin/${{ github.base_ref }} # the build renders the changes since the merge base
     steps:
       - id: preview
-        uses: lernapps/tooling/actions/site-preview@5b0dbbd5b6fcee1a33b37cd9f12e13855f9507ec # main
+        uses: lernapps/tooling/actions/site-preview@9b8af2e3addf0885fdb33e2112d9b0aedb2c38aa # main
         with:
           site: /docs/
           fetch-depth: 0 # the diff needs the base branch
