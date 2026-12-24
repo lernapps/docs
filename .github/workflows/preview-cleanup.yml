@@ -21,7 +21,7 @@ permissions:
 
 jobs:
   cleanup:
-    uses: lernapps/tooling/.github/workflows/preview-cleanup.yml@9b8af2e3addf0885fdb33e2112d9b0aedb2c38aa # main
+    uses: lernapps/tooling/.github/workflows/preview-cleanup.yml@caf4e69f29c2436f76dbae78b099ce15902518bc # main
     with:
-      tooling-ref: 9b8af2e3addf0885fdb33e2112d9b0aedb2c38aa # the script of the same commit
+      tooling-ref: caf4e69f29c2436f76dbae78b099ce15902518bc # the script of the same commit
       dry-run: ${{ inputs.dry-run == true }}
