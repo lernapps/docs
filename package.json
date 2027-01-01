@@ -8,7 +8,7 @@
     "check": "site-check --site /docs/"
   },
   "devDependencies": {
-    "@biz42/cli": "0.11.2",
+    "@biz42/cli": "0.12.1",
     "@doctc/arc42": "0.38.0",
     "@lernapps/site": "github:lernapps/lernapps.github.io#9333c0f3f2dd9a279c9a897a0422547dda0b017f",
     "@pdt42/cli": "0.6.2",
