@@ -11,8 +11,8 @@
     "@biz42/cli": "0.11.2",
     "@doctc/arc42": "0.38.0",
     "@lernapps/site": "github:lernapps/lernapps.github.io#9333c0f3f2dd9a279c9a897a0422547dda0b017f",
-    "@pdt42/cli": "0.6.2",
-    "marked": "18.4.4",
+    "@pdt42/cli": "0.6.4",
+    "marked": "18.4.5",
     "yaml": "2.9.1"
   },
   "license": "CC-BY-SA-4.0"
